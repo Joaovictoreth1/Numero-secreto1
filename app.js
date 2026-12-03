@@ -16,9 +16,13 @@ function exibirMensagemInicial() {
 exibirMensagemInicial();
 
 function verificarChute() {
-    let chute = document.querySelector('input').value;
+    const chute = document.querySelector('input').valueAsNumber;
+    if (!Number.isInteger(chute) || chute < 1 || chute > numeroLimite) {
+        exibirTextoNaTela('p', `Digite um número inteiro de 1 a ${numeroLimite}.`);
+        return;
+    }
     
-    if (chute == numeroSecreto) {
+    if (chute === numeroSecreto) {
         exibirTextoNaTela('h1', 'Acertou!');
         let palavraTentativa = tentativas > 1 ? 'tentativas' : 'tentativa';
         let mensagemTentativas = `Você descobriu o número secreto com ${tentativas} ${palavraTentativa}!`;
@@ -62,7 +66,6 @@ function reiniciarJogo() {
     exibirMensagemInicial();
     document.getElementById('reiniciar').setAttribute('disabled', true)
 }
-
 
 
 
