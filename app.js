@@ -1,11 +1,16 @@
 let listaDeNumerosSorteados = [];
-let numeroLimite =40;
+const numeroLimite = 10;
 let numeroSecreto = gerarNumeroAleatorio();
 let tentativas = 1;
 
 function exibirTextoNaTela(tag, texto) {
     let elemento = document.querySelector(tag);
-    elemento.innerHTML = texto;
+    elemento.textContent = texto;
+}
+
+function exibirMensagemInicial() {
+    exibirTextoNaTela('h1', 'Número secreto');
+    exibirTextoNaTela('p', `Escolha um número entre 1 e ${numeroLimite}.`);
 }
 
 exibirMensagemInicial();
@@ -41,13 +46,12 @@ function gerarNumeroAleatorio() {
         return gerarNumeroAleatorio();
     } else {
         listaDeNumerosSorteados.push(numeroEscolhido);
-        console.log(listaDeNumerosSorteados)
         return numeroEscolhido;
     }
 }
 
 function limparCampo() {
-    chute = document.querySelector('input');
+    const chute = document.querySelector('input');
     chute.value = '';
 }
 
@@ -58,7 +62,6 @@ function reiniciarJogo() {
     exibirMensagemInicial();
     document.getElementById('reiniciar').setAttribute('disabled', true)
 }
-
 
 
 
