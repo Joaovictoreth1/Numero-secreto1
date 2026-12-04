@@ -1,19 +1,28 @@
 let listaDeNumerosSorteados = [];
-let numeroLimite =40;
+const numeroLimite = 10;
 let numeroSecreto = gerarNumeroAleatorio();
 let tentativas = 1;
 
 function exibirTextoNaTela(tag, texto) {
     let elemento = document.querySelector(tag);
-    elemento.innerHTML = texto;
+    elemento.textContent = texto;
+}
+
+function exibirMensagemInicial() {
+    exibirTextoNaTela('h1', 'Número secreto');
+    exibirTextoNaTela('p', `Escolha um número entre 1 e ${numeroLimite}.`);
 }
 
 exibirMensagemInicial();
 
 function verificarChute() {
-    let chute = document.querySelector('input').value;
+    const chute = document.querySelector('input').valueAsNumber;
+    if (!Number.isInteger(chute) || chute < 1 || chute > numeroLimite) {
+        exibirTextoNaTela('p', `Digite um número inteiro de 1 a ${numeroLimite}.`);
+        return;
+    }
     
-    if (chute == numeroSecreto) {
+    if (chute === numeroSecreto) {
         exibirTextoNaTela('h1', 'Acertou!');
         let palavraTentativa = tentativas > 1 ? 'tentativas' : 'tentativa';
         let mensagemTentativas = `Você descobriu o número secreto com ${tentativas} ${palavraTentativa}!`;
@@ -41,13 +50,12 @@ function gerarNumeroAleatorio() {
         return gerarNumeroAleatorio();
     } else {
         listaDeNumerosSorteados.push(numeroEscolhido);
-        console.log(listaDeNumerosSorteados)
         return numeroEscolhido;
     }
 }
 
 function limparCampo() {
-    chute = document.querySelector('input');
+    const chute = document.querySelector('input');
     chute.value = '';
 }
 
@@ -58,8 +66,6 @@ function reiniciarJogo() {
     exibirMensagemInicial();
     document.getElementById('reiniciar').setAttribute('disabled', true)
 }
-
-
 
 
 
