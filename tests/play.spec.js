@@ -123,7 +123,9 @@ test('the daily round resumes after changing modes and a completed puzzle is not
   await page.getByRole('button', { name: 'Paridade', exact: true }).click();
   await choose(page, 'orbit');
   await page.getByRole('dialog').getByRole('button', { name: 'Confirmar' }).click();
+  await expect(page.locator('#round-label')).toHaveText('Órbita / Livre');
   await page.reload();
+  await expect(page.locator('#round-label')).toHaveText('Órbita / Livre');
   await choose(page, 'classic', 'daily');
   await expect(note(page)).toContainText('retomado');
   await expect(turns(page)).toHaveCount(1);
