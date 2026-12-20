@@ -141,6 +141,7 @@ test('the daily round resumes after changing modes and a completed puzzle is not
 test('active round and logs are available after a normal reload', async ({ page }) => {
   await ready(page);
   await enter(page, 4);
+  await expect(turns(page)).toHaveCount(1);
   await page.reload();
   await expect(note(page)).toContainText('Rodada retomada.');
   await expect(turns(page)).toHaveCount(1);
