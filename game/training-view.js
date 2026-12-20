@@ -1,6 +1,6 @@
 import { drills } from './drills.js';
 import { levels } from './rules.js';
-import { loadTraining, nextDrill, recordCheck, saveTraining, trainingSummary } from './training.js';
+import { loadTraining, nextDrill, recordCheck, saveTraining, trainingKey, trainingSummary } from './training.js';
 import { byId, confirmAction, node } from './ui.js';
 
 const labels = {
@@ -56,8 +56,26 @@ export function mountProgress(storage, onSelect) {
 
   function keep() {
     const ok = saveTraining(storage, progress);
+    if (!ok) storage = null;
     byId('training-storage').textContent = ok ? '' : 'O progresso de treino vale só nesta página.';
   }
+
+  function update(change) {
+    const run = () => {
+      if (storage) progress = loadTraining(storage);
+      progress = change(progress);
+      keep();
+      render();
+    };
+    if (storage && navigator.locks) navigator.locks.request(trainingKey, run);
+    else run();
+  }
+
+  window.addEventListener('storage', (event) => {
+    if (!storage || event.storageArea !== storage || (event.key !== trainingKey && event.key !== null)) return;
+    progress = loadTraining(storage);
+    render();
+  });
 
   next.addEventListener('click', () => {
     const id = nextDrill(progress, activeId);
@@ -65,9 +83,7 @@ export function mountProgress(storage, onSelect) {
   });
   reset.addEventListener('click', () => {
     confirmAction('Apagar progresso de treino?', 'Isso não altera o diário nem a rodada ativa.', () => {
-      progress = new Map();
-      keep();
-      render();
+      update(() => new Map());
       byId('drill').focus();
     });
   });
@@ -80,9 +96,7 @@ export function mountProgress(storage, onSelect) {
       render();
     },
     check(id, result) {
-      progress = recordCheck(progress, id, result);
-      keep();
-      render();
+      update(current => recordCheck(current, id, result));
     },
   };
 }

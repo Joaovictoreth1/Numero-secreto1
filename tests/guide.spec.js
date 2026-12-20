@@ -122,6 +122,25 @@ test('the decision coach illustrates possible outcomes if a clue costs no guess'
   await expect(page.locator('#decision-map .viable')).toHaveText(['1', '3', '5', '7', '9']);
 });
 
+test('guide tabs retain checks completed in either tab', async ({ page, context }) => {
+  const other = await context.newPage();
+  const first = (tab) => tab.getByRole('row').filter({ hasText: 'Alcance clássico e paridade' });
+  const second = (tab) => tab.getByRole('row').filter({ hasText: 'Uma fronteira inclusiva' });
+  await page.goto(guide + '#treino');
+  await other.goto(guide + '#treino');
+  await expect(second(other)).toContainText('Não iniciado');
+  await prediction(page).fill('4, 6, 8');
+  await prediction(page).press('Enter');
+  await expect(first(page)).toContainText('Concluído sem ajuda');
+  await other.getByLabel('Cenário', { exact: true }).selectOption('inclusive-edge');
+  await prediction(other).fill('19, 21');
+  await prediction(other).press('Enter');
+  await expect(second(other)).toContainText('Concluído sem ajuda');
+  await page.reload();
+  await expect(first(page)).toContainText('Concluído sem ajuda');
+  await expect(second(page)).toContainText('Concluído sem ajuda');
+});
+
 test('training records correct independent and assisted sessions separately across reloads', async ({ page }) => {
   await page.goto(guide + '#treino');
   const training = page.locator('#training-progress');
