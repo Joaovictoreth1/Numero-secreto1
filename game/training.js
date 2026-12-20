@@ -59,7 +59,7 @@ export function trainingSummary(progress) {
 export function nextDrill(progress, current) {
   const { rows } = trainingSummary(progress);
   const position = rows.findIndex(({ id }) => id === current);
-  const ordered = [...rows.slice(position + 1), ...rows.slice(0, position + 1)];
+  const ordered = position < 0 ? rows : [...rows.slice(position + 1), ...rows.slice(0, position)];
   return ordered.find(({ status }) => status !== 'independent')?.id ?? null;
 }
 

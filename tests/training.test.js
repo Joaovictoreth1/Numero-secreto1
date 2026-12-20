@@ -41,6 +41,14 @@ test('next unfinished scenario traverses the catalog and wraps, including assist
   assert.equal(trainingSummary(progress).pending, 0);
 });
 
+test('next unfinished scenario never reopens the only remaining current drill', () => {
+  let progress = new Map();
+  for (const { id: scenario } of drills.slice(1)) {
+    progress = recordCheck(progress, scenario, { correct: true, assistance: false });
+  }
+  assert.equal(nextDrill(progress, id), null);
+});
+
 test('persistent training validates IDs, limits counts and ignores duplicates and impossible status flags', () => {
   const imported = readTraining(JSON.stringify({
     version: 1,
