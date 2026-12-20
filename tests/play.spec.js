@@ -205,6 +205,7 @@ test('blocked storage gives a clear notice while the active tab still plays and 
 test('a free draw does not immediately repeat its previous secret after reload', async ({ page }) => {
   await ready(page);
   await enter(page, 7);
+  await expect(note(page)).toHaveText('Acertou em 1 palpite!');
   await page.reload();
   await page.getByRole('button', { name: 'Novo jogo livre' }).click();
   await enter(page, 7);
