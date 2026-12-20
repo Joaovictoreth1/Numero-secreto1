@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 410" fill="none">
+  <defs>
+    <radialGradient id="glow">
+      <stop stop-color="#ec9250" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#ec9250" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M28 0H0V28" stroke="#ffc18b" stroke-opacity=".17"/>
+    </pattern>
+  </defs>
+  <ellipse cx="280" cy="205" rx="270" ry="195" fill="url(#glow)"/>
+  <path d="M20 26h520v358H20z" fill="url(#grid)"/>
+  <g stroke="#ffd2af">
+    <path d="M280 66v278M68 205h424" stroke-dasharray="4 9" opacity=".45"/>
+    <ellipse cx="280" cy="205" rx="205" ry="85" transform="rotate(-21 280 205)" opacity=".45"/>
+    <ellipse cx="280" cy="205" rx="155" ry="64" transform="rotate(-21 280 205)" opacity=".65"/>
+    <ellipse cx="280" cy="205" rx="101" ry="42" transform="rotate(-21 280 205)" opacity=".8"/>
+    <ellipse cx="280" cy="205" rx="70" ry="160" transform="rotate(40 280 205)" opacity=".4"/>
+  </g>
+  <circle cx="280" cy="205" r="14" fill="#ffc18b"/>
+  <circle cx="280" cy="205" r="30" stroke="#ffc18b" stroke-opacity=".7"/>
+  <path d="M20 66V26h40m440 0h40v40m0 278v40h-40m-440 0H20v-40" stroke="#ffc18b"/>
+  <circle cx="420" cy="136" r="5" fill="#ffdbb5"/>
+  <circle cx="129" cy="268" r="5" fill="#ffdbb5"/>
+</svg>

@@ -1,41 +1,278 @@
-<!DOCTYPE html>
-<html lang="pt-br">
-
+<!doctype html>
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@700&family=Inter:wght@400;700&display=swap"
-        rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
-    <title>JS Game</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Jogue Número Secreto, explore estratégias de busca e acompanhe seu histórico local.">
+  <meta name="theme-color" content="#100f13">
+  <title>Número Secreto — Observatório de intervalos</title>
+  <link rel="icon" href="./game/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./app.js" type="module"></script>
 </head>
-
 <body>
-
-    <div class="container">
-        <div class="container__conteudo">
-            <div class="container__informacoes">
-                <div class="container__texto">     
-                         
-                    <h1>Número secreto</h1>
-                    <p class="texto__paragrafo">Escolha um número entre 1 e 10.</p>
-                </div>
-                <input type="number" min="1" max="10" class="container__input">
-                <div class="chute container__botoes">
-                    <button onclick="verificarChute()" class="container__botao">Chutar</button>
-                    <button onclick="reiniciarJogo()" id="reiniciar" class="container__botao" disabled>Novo jogo</button>
-                </div>
-            </div>
-            <img src="./img/ia.png" alt="Uma pessoa olhando para a esquerda" class="container__imagem-pessoa" />
+  <a class="skip" href="#principal">Pular para o conteúdo</a>
+  <header class="shell masthead">
+    <a href="./" class="brand"><img src="./game/mark.svg" width="30" height="30" alt=""> Número Secreto</a>
+    <nav aria-label="Navegação principal">
+      <a href="#jogar">Jogar</a>
+      <a href="#diario">Diário</a>
+      <a href="#laboratorio">Laboratório</a>
+      <a href="./guia.html">Guia</a>
+    </nav>
+  </header>
+  <main id="principal" tabindex="-1">
+    <section class="shell hero" aria-labelledby="titulo">
+      <div class="hero-copy">
+        <p class="eyebrow">Observatório de intervalos / 01</p>
+        <h1 id="titulo">Menos espaço.<br><em>Mais sinais.</em></h1>
+        <p>Um número está oculto. A cada palpite ou pista, o universo de possibilidades diminui.</p>
+        <a class="button primary" href="#jogar">Abrir a mesa de jogo <span aria-hidden="true">↓</span></a>
+      </div>
+      <figure class="signal" aria-hidden="true" data-scene>
+        <div class="signal-stage">
+          <img src="./game/signal.svg" width="560" height="410" alt="" decoding="async">
         </div>
+        <figcaption><span>FIG. 01 / SINAL</span><span>BUSCA EM PROGRESSO</span></figcaption>
+      </figure>
+      <p class="hero-rail"><span>Três alcances</span><span>Desafio diário em UTC</span><span>100% local</span></p>
+    </section>
+
+    <section class="shell section" id="jogar" aria-labelledby="play-title">
+      <header class="section-intro">
+        <p class="eyebrow">01 / Mesa de jogo</p>
+        <h2 id="play-title">Encontre o número.</h2>
+        <p>O primeiro nível mantém o intervalo clássico, de 1 a 10. Escolha um alcance maior quando quiser testar outro ritmo.</p>
+      </header>
+      <noscript><p class="panel">Ative JavaScript para jogar. O <a href="./guia.html">guia de estratégias</a> permanece disponível.</p></noscript>
+      <div class="play-grid" id="interactive" hidden>
+        <section class="panel console" aria-labelledby="round-title">
+          <h3 id="round-title">Configuração da rodada</h3>
+          <form id="settings" class="settings">
+            <label for="level">Dificuldade</label>
+            <select id="level" name="level">
+              <option value="classic">Clássico · 1 a 10</option>
+              <option value="orbit">Órbita · 1 a 40</option>
+              <option value="eclipse">Eclipse · 1 a 100</option>
+            </select>
+            <label for="mode">Modo</label>
+            <select id="mode" name="mode">
+              <option value="free">Jogo livre</option>
+              <option value="daily">Desafio diário</option>
+            </select>
+            <button class="button" type="submit">Iniciar rodada</button>
+          </form>
+          <p id="round-label" class="eyebrow"></p>
+          <form id="guess-form" class="guess-form" novalidate>
+            <label for="guess">Seu palpite</label>
+            <div class="action-row">
+              <input id="guess" name="guess" type="text" inputmode="numeric" autocomplete="off" aria-describedby="range keyboard" aria-keyshortcuts="ArrowUp ArrowDown">
+              <button type="submit" class="button primary">Chutar</button>
+            </div>
+            <p class="muted" id="range"></p>
+            <p class="muted" id="keyboard">Use ↑ e ↓ neste campo para percorrer os candidatos. Enter confirma o palpite.</p>
+          </form>
+          <p id="announcement" class="announcement" role="status" aria-atomic="true"></p>
+          <p id="storage-status" class="muted" role="status"></p>
+          <button class="button" id="restart" type="button" hidden>Novo jogo livre</button>
+        </section>
+        <section class="panel radar" aria-labelledby="radar-title">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">Radar / intervalo atual</p>
+              <h3 id="radar-title">Candidatos</h3>
+            </div>
+            <p id="budget" class="tag"></p>
+          </div>
+          <p id="candidate-summary"></p>
+          <div id="candidate-map" class="candidate-map" aria-hidden="true"></div>
+          <details class="candidate-details">
+            <summary>Lista completa de candidatos</summary>
+            <p id="candidate-list"></p>
+          </details>
+          <div class="hints">
+            <h4>Pistas</h4>
+            <p class="muted" id="hint-budget"></p>
+            <div class="action-row" aria-describedby="hint-budget">
+              <button type="button" class="button" data-hint="parity">Paridade</button>
+              <button type="button" class="button" data-hint="split">Metade do intervalo</button>
+            </div>
+            <p id="hint-note" class="muted">Cada pista pode ser usada uma vez por rodada.</p>
+          </div>
+          <div class="turns">
+            <h4>Sinais da rodada</h4>
+            <p class="muted" id="turn-empty">Nenhum palpite ou pista ainda.</p>
+            <ol id="turn-log"></ol>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="shell section" id="diario" aria-labelledby="journal-title" data-reveal>
+      <header class="section-intro">
+        <p class="eyebrow">02 / Diário deste navegador</p>
+        <h2 id="journal-title">Revise a trajetória.</h2>
+        <p>Veja rodadas terminadas, filtre os resultados e reproduza seus próprios palpites. Nada é enviado a um servidor.</p>
+      </header>
+      <div id="journal" hidden>
+        <section class="panel" aria-labelledby="daily-title">
+          <div class="panel-head">
+            <div>
+              <h3 id="daily-title">Últimos sete dias UTC</h3>
+              <p class="muted">Cada dia tem um desafio por dificuldade.</p>
+            </div>
+          </div>
+          <ol class="calendar" id="calendar"></ol>
+        </section>
+        <section class="panel journal-panel" aria-labelledby="history-title">
+          <h3 id="history-title">Histórico e estatísticas</h3>
+          <form id="filters" class="filters">
+            <label for="filter-level">Dificuldade</label>
+            <select id="filter-level" name="level">
+              <option value="">Todas</option>
+              <option value="classic">Clássico</option>
+              <option value="orbit">Órbita</option>
+              <option value="eclipse">Eclipse</option>
+            </select>
+            <label for="filter-outcome">Resultado</label>
+            <select id="filter-outcome" name="outcome">
+              <option value="">Todos</option>
+              <option value="won">Vitória</option>
+              <option value="lost">Derrota</option>
+            </select>
+            <label for="filter-mode">Modo</label>
+            <select id="filter-mode" name="mode">
+              <option value="">Todos</option>
+              <option value="free">Livre</option>
+              <option value="daily">Diário</option>
+            </select>
+            <label for="filter-from">Desde (UTC)</label>
+            <input id="filter-from" type="date" name="from">
+            <div class="action-row filter-actions">
+              <button class="button primary" type="submit">Aplicar filtros</button>
+              <button class="button" type="reset">Limpar filtros</button>
+            </div>
+          </form>
+          <p id="filter-result" class="muted" role="status"></p>
+          <dl id="metrics" class="metrics"></dl>
+          <details class="distribution-box">
+            <summary>Distribuição de tentativas nas vitórias</summary>
+            <ul id="distribution" class="distribution"></ul>
+          </details>
+          <details class="distribution-box" id="breakdown">
+            <summary>Eficiência por dificuldade</summary>
+            <p>Um palpite é equilibrado quando deixa no máximo o mesmo número de candidatos em uma resposta desfavorável que um palpite central deixaria. O quadro usa os mesmos filtros do histórico.</p>
+            <div class="table-frame" role="region" tabindex="0" aria-label="Eficiência por dificuldade">
+              <table>
+                <caption>Comparação dentro do recorte</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Dificuldade</th>
+                    <th scope="col">Jogos</th>
+                    <th scope="col">Vitórias</th>
+                    <th scope="col">Palpites equilibrados</th>
+                    <th scope="col">Pistas</th>
+                    <th scope="col">Descartados por pistas</th>
+                  </tr>
+                </thead>
+                <tbody id="level-breakdown"></tbody>
+              </table>
+            </div>
+            <button class="button" type="button" id="export-csv">Baixar recorte CSV</button>
+            <p role="status" id="csv-status"></p>
+          </details>
+          <ol class="record-list" id="record-list"></ol>
+          <div class="action-row pager" aria-label="Páginas do histórico">
+            <button class="button" id="prev-records" type="button">Página anterior</button>
+            <p id="page-status" role="status"></p>
+            <button class="button" id="next-records" type="button">Próxima página</button>
+          </div>
+        </section>
+        <details class="panel transfer">
+          <summary>Gerenciar dados locais</summary>
+          <p>Baixe até 150 rodadas salvas ou importe um arquivo deste jogo. A importação combina os históricos e ignora duplicatas; não altera a rodada em andamento.</p>
+          <div class="action-row">
+            <button class="button" id="export" type="button">Baixar histórico JSON</button>
+            <button class="button" id="erase" type="button">Apagar histórico</button>
+          </div>
+          <form id="import-form">
+            <label for="import-file">Arquivo para importar</label>
+            <input type="file" accept=".json,application/json" id="import-file" required>
+            <button class="button" type="submit">Importar histórico</button>
+          </form>
+          <p id="transfer-status" role="status"></p>
+        </details>
+      </div>
+    </section>
+
+    <section class="shell section" id="laboratorio" aria-labelledby="lab-title" data-reveal>
+      <header class="section-intro">
+        <p class="eyebrow">03 / Laboratório de busca</p>
+        <h2 id="lab-title">Teste uma estratégia.</h2>
+        <p>Compare políticas sobre todos os números de um nível. Nenhuma simulação entra no diário nem revela a rodada ativa.</p>
+      </header>
+      <div id="lab" class="lab-grid" hidden>
+        <section class="panel" aria-labelledby="comparison-title">
+          <h3 id="comparison-title">Comparar no mesmo alcance</h3>
+          <label for="lab-level">Dificuldade da simulação</label>
+          <select id="lab-level">
+            <option value="classic">Clássico</option>
+            <option value="orbit">Órbita</option>
+            <option value="eclipse">Eclipse</option>
+          </select>
+          <dl class="strategy-list" id="strategies"></dl>
+          <p class="muted">As médias usam apenas vitórias. A comparação aplica as mesmas regras do jogo, sem pistas.</p>
+        </section>
+        <section class="panel" aria-labelledby="sim-title">
+          <h3 id="sim-title">Passo a passo</h3>
+          <form class="simulation" id="simulation" novalidate>
+            <label for="lab-policy">Estratégia</label>
+            <select id="lab-policy"></select>
+            <label for="lab-number">Segredo de exemplo</label>
+            <input id="lab-number" type="text" inputmode="numeric" value="7" aria-describedby="lab-range">
+            <p class="muted" id="lab-range"></p>
+            <button type="submit" class="button primary">Simular rodada</button>
+          </form>
+          <p id="simulation-result" role="status"></p>
+          <ol id="simulation-steps"></ol>
+        </section>
+      </div>
+      <p class="guide-link"><a href="./guia.html">Leia o guia: intervalo, pistas, busca binária e diário →</a></p>
+    </section>
+  </main>
+  <footer class="shell footer">
+    <p>Número Secreto / sem conta, sem rastreamento.</p>
+    <a href="#principal">Voltar ao início</a>
+  </footer>
+  <dialog id="confirm" aria-labelledby="confirm-title">
+    <h2 id="confirm-title"></h2>
+    <p id="confirm-text"></p>
+    <form class="action-row" method="dialog">
+      <button class="button" value="cancel" autofocus>Cancelar</button>
+      <button class="button primary" value="confirm">Confirmar</button>
+    </form>
+  </dialog>
+  <dialog id="replay" aria-labelledby="replay-title">
+    <div class="panel-head">
+      <h2 id="replay-title">Reprodução da rodada</h2>
+      <form method="dialog"><button class="button" autofocus>Fechar</button></form>
     </div>
-
-
-
-
-    <script src="app.js" defer></script>
+    <p id="replay-context"></p>
+    <p id="replay-position" class="eyebrow"></p>
+    <p id="replay-signal" role="status" aria-atomic="true"></p>
+    <p id="replay-analysis" class="muted" hidden></p>
+    <div class="candidate-map" id="replay-map" aria-hidden="true"></div>
+    <div class="action-row">
+      <button class="button" id="replay-prev" type="button">Etapa anterior</button>
+      <button class="button" id="replay-next" type="button">Próxima etapa</button>
+    </div>
+    <details class="daily-card" id="daily-card" hidden>
+      <summary>Compartilhar resultado sem revelar o segredo</summary>
+      <label for="daily-card-text">Cartão do desafio diário</label>
+      <textarea id="daily-card-text" readonly rows="5"></textarea>
+      <button type="button" class="button" id="daily-copy">Copiar cartão</button>
+      <p id="daily-copy-status" role="status"></p>
+    </details>
+  </dialog>
 </body>
-
 </html>

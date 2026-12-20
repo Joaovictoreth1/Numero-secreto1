@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Aprenda como palpites e pistas reduzem o espaço de busca no Número Secreto. Pratique com cenários locais.">
+  <meta name="theme-color" content="#100f13">
+  <title>Guia de busca — Número Secreto</title>
+  <link rel="icon" href="./game/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./game/guide.js" type="module"></script>
+</head>
+<body>
+  <a class="skip" href="#principal">Pular para o conteúdo</a>
+  <header class="shell masthead">
+    <a href="./" class="brand"><img src="./game/mark.svg" width="30" height="30" alt=""> Número Secreto</a>
+    <nav aria-label="Navegação principal">
+      <a href="./#jogar">Jogar</a>
+      <a href="./#diario">Diário</a>
+      <a href="./#laboratorio">Laboratório</a>
+      <a href="./guia.html" aria-current="page">Guia</a>
+    </nav>
+  </header>
+  <main class="shell guide" id="principal" tabindex="-1">
+    <header class="guide-header">
+      <p class="eyebrow">Caderno de campo / 02</p>
+      <h1>Leia os sinais.</h1>
+      <p>Saiba o que um palpite realmente informa, compare estratégias e pratique sem usar nenhuma rodada do diário.</p>
+      <a class="button primary" href="#treino">Ir ao treino</a>
+    </header>
+    <div class="guide-layout">
+      <nav class="panel guide-nav" aria-label="Nesta página">
+        <p class="eyebrow">Índice do guia</p>
+        <ol>
+          <li><a href="#regras">Regras da rodada</a></li>
+          <li><a href="#pistas">O que cada pista diz</a></li>
+          <li><a href="#busca">Dividir o que restou</a></li>
+          <li><a href="#treino">Treino de candidatos</a></li>
+          <li><a href="#caderno">Caderno de evidências</a></li>
+          <li><a href="#dados">Diário, desafios e privacidade</a></li>
+          <li><a href="#teclado">Controles de teclado</a></li>
+        </ol>
+      </nav>
+      <div class="guide-content">
+        <section class="panel reading" id="regras" aria-labelledby="rules-title">
+          <p class="eyebrow">01 / Alcances</p>
+          <h2 id="rules-title">Regras da rodada</h2>
+          <p>O segredo pertence ao alcance da dificuldade, inclusive nas pontas. O primeiro palpite válido usa um espaço do orçamento. Um palpite correto encerra a rodada com vitória, mesmo que seja o último.</p>
+          <div class="table-frame" tabindex="0" role="region" aria-label="Limites por dificuldade">
+            <table>
+              <caption>Limites por dificuldade</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Nome</th>
+                  <th scope="col">Alcance</th>
+                  <th scope="col">Palpites</th>
+                  <th scope="col">Pistas</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Clássico</th>
+                  <td>1–10</td>
+                  <td>4</td>
+                  <td>1</td>
+                </tr>
+                <tr>
+                  <th scope="row">Órbita</th>
+                  <td>1–40</td>
+                  <td>6</td>
+                  <td>2</td>
+                </tr>
+                <tr>
+                  <th scope="row">Eclipse</th>
+                  <td>1–100</td>
+                  <td>7</td>
+                  <td>2</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Entradas vazias, fracionárias, repetidas ou descartadas não gastam palpite. Selecionar outra configuração durante uma rodada já iniciada pede confirmação. Rodadas livres abandonadas não contam como derrota.</p>
+        </section>
+        <section class="panel reading" id="pistas" aria-labelledby="clues-title">
+          <p class="eyebrow">02 / Evidência</p>
+          <h2 id="clues-title">O que cada pista diz</h2>
+          <dl class="guide-list">
+            <div>
+              <dt>“Maior” após chutar 7</dt>
+              <dd>Elimina o 7 e todos os números menores. É uma desigualdade estrita.</dd>
+            </div>
+            <div>
+              <dt>“Até 7” em uma pista</dt>
+              <dd>Mantém o 7 caso ele ainda seja possível, além dos candidatos menores.</dd>
+            </div>
+            <div>
+              <dt>Paridade</dt>
+              <dd>Elimina todos os candidatos pares ou todos os ímpares. Se restar uma única paridade, a pista não gasta o orçamento.</dd>
+            </div>
+            <div>
+              <dt>Metade do intervalo</dt>
+              <dd>Separa a lista ordenada de candidatos no meio, não o alcance original. Isso continua funcionando quando a lista tem lacunas.</dd>
+            </div>
+          </dl>
+          <blockquote>Uma pista nunca conta como palpite. Mesmo restando um único número, ainda é preciso confirmá-lo.</blockquote>
+        </section>
+        <section class="panel reading" id="busca" aria-labelledby="search-title">
+          <p class="eyebrow">03 / Estratégia</p>
+          <h2 id="search-title">Dividir o que restou</h2>
+          <p>Imagine quatro candidatos: 31, 33, 35 e 37. Se você começar por 31, a resposta “maior” deixa três opções. Se começar por 33, qualquer resposta falsa deixa no máximo duas.</p>
+          <ol class="steps">
+            <li>Liste apenas os candidatos ainda possíveis.</li>
+            <li>Escolha um dos números centrais da lista.</li>
+            <li>Remova o palpite e a metade rejeitada se errar.</li>
+            <li>Repita até confirmar o segredo.</li>
+          </ol>
+          <p>Essa é a ideia da busca binária. Com 100 opções iniciais, sete palpites bastam no pior caso. O <a href="./#laboratorio">laboratório</a> testa o processo com cada segredo inteiro, sem amostragem aleatória.</p>
+          <details>
+            <summary>Por que a média do laboratório não basta?</summary>
+            <p>Uma estratégia pode acertar muito rápido em poucos segredos e falhar nos demais. Compare primeiro as vitórias sobre o total; a média cobre apenas as vitórias, não o custo das falhas.</p>
+          </details>
+        </section>
+        <section class="panel reading" id="treino" aria-labelledby="training-title">
+          <p class="eyebrow">04 / Prática guiada</p>
+          <h2 id="training-title">Treino de candidatos</h2>
+          <p>Escolha um cenário e escreva a lista que sobrevive a todos os sinais. Espaços, vírgulas e ponto e vírgula separam números.</p>
+          <noscript><p>Com JavaScript desligado, aplique este cenário no papel: de 1 a 10, mantenha só os pares maiores que 3 e menores que 9.</p></noscript>
+          <div class="guide-tool" id="training" hidden>
+            <label for="drill">Cenário</label>
+            <select id="drill"></select>
+            <p id="drill-range" class="muted"></p>
+            <ol id="drill-clues" class="steps"></ol>
+            <form class="guide-tool" id="prediction" novalidate>
+              <label for="prediction-input">Candidatos restantes</label>
+              <input id="prediction-input" maxlength="400" autocomplete="off" placeholder="Ex.: 2, 4, 6">
+              <div class="action-row">
+                <button type="submit" class="button primary">Conferir lista</button>
+                <button id="drill-reveal" type="button" class="button">Mostrar solução</button>
+              </div>
+            </form>
+            <details id="drill-orientation">
+              <summary>Receber uma orientação</summary>
+              <p id="drill-hint"></p>
+            </details>
+            <p id="drill-feedback" role="status" aria-atomic="true"></p>
+            <button type="button" class="button" id="drill-to-worksheet">Analisar cenário no caderno</button>
+          </div>
+          <section id="training-progress" class="training-progress" aria-labelledby="training-progress-title" hidden>
+            <h3 id="training-progress-title">Seu progresso no treino</h3>
+            <p id="training-total" role="status"></p>
+            <p>Uma solução registrada depois de abrir uma orientação, revelar a lista ou analisar o cenário conta como prática com ajuda nesta visita. Digite outra solução sem ajuda para melhorar o registro.</p>
+            <div class="table-frame" role="region" tabindex="0" aria-label="Progresso dos cenários">
+              <table>
+                <caption>Cenários e verificações registradas neste navegador</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Cenário</th>
+                    <th scope="col">Dificuldade</th>
+                    <th scope="col">Progresso</th>
+                    <th scope="col">Verificações</th>
+                  </tr>
+                </thead>
+                <tbody id="training-rows"></tbody>
+              </table>
+            </div>
+            <div class="action-row">
+              <button type="button" class="button primary" id="next-drill">Próximo sem solução independente</button>
+              <button type="button" class="button" id="clear-training">Apagar progresso de treino</button>
+            </div>
+            <p id="training-storage" role="status"></p>
+          </section>
+        </section>
+        <section class="panel reading" id="caderno" aria-labelledby="worksheet-title">
+          <p class="eyebrow">05 / Mesa aberta</p>
+          <h2 id="worksheet-title" tabindex="-1">Caderno de evidências</h2>
+          <p>Monte outro conjunto de sinais. As linhas informam quantos candidatos cada sinal eliminou e o que a lista permitiria testar a seguir. O caderno é independente da rodada ativa.</p>
+          <noscript><p>O caderno interativo exige JavaScript. Use as regras acima para cruzar as pistas à mão.</p></noscript>
+          <div id="worksheet" class="guide-tool" hidden>
+            <label for="worksheet-level">Alcance do caderno</label>
+            <select id="worksheet-level">
+              <option value="classic">Clássico · 1 a 10</option>
+              <option value="orbit">Órbita · 1 a 40</option>
+              <option value="eclipse">Eclipse · 1 a 100</option>
+            </select>
+            <form id="evidence-form" class="evidence-form" novalidate>
+              <div>
+                <label for="evidence-kind">Sinal</label>
+                <select id="evidence-kind"></select>
+              </div>
+              <div id="evidence-pivot">
+                <label for="pivot">Número de referência</label>
+                <input id="pivot" inputmode="numeric" autocomplete="off">
+              </div>
+              <button type="submit" class="button primary">Adicionar sinal</button>
+            </form>
+            <p id="worksheet-status" role="status" aria-atomic="true"></p>
+            <p id="worksheet-summary"></p>
+            <p id="worksheet-remaining" class="candidate-output"></p>
+            <div class="candidate-map" id="worksheet-map" aria-hidden="true"></div>
+            <ol id="evidence-list" class="evidence-list"></ol>
+            <aside class="guide-callout" id="conflict-note" hidden aria-labelledby="conflict-title">
+              <h3 id="conflict-title">Pistas incompatíveis</h3>
+              <p id="conflict-recovery"></p>
+            </aside>
+            <details id="split-report">
+              <summary>Que palpite divide melhor?</summary>
+              <p>Os números abaixo minimizam quantos candidatos sobrariam no pior caso de erro.</p>
+              <ul class="split-list" id="split-options"></ul>
+            </details>
+            <div class="action-row">
+              <button class="button" id="undo-evidence" type="button">Restaurar última edição</button>
+              <button class="button" id="clear-evidence" type="button">Limpar caderno</button>
+            </div>
+            <details class="decision" id="decision-tool">
+              <summary>Explore as consequências da próxima ação</summary>
+              <p>Veja quantos segredos ainda podem ser encontrados se os palpites seguintes dividirem o intervalo ao meio. A simulação usa no máximo uma pista, apenas na primeira ação.</p>
+              <div class="decision-inputs">
+                <label for="decision-budget">Palpites restantes</label>
+                <select id="decision-budget">
+                  <option value="1">1</option>
+                  <option value="2" selected>2</option>
+                  <option value="3">3</option>
+                  <option value="4">4</option>
+                  <option value="5">5</option>
+                  <option value="6">6</option>
+                  <option value="7">7</option>
+                </select>
+                <label class="decision-check"><input type="checkbox" id="decision-hints"> Considerar uma pista</label>
+                <label for="decision-action">Ação inicial</label>
+                <select id="decision-action" aria-describedby="decision-explanation"></select>
+              </div>
+              <p id="decision-status" role="status"></p>
+              <p id="decision-explanation" role="status"></p>
+              <ul class="split-list" id="decision-outcomes"></ul>
+              <label for="decision-branch">Desfecho para inspecionar</label>
+              <select id="decision-branch"></select>
+              <p id="decision-candidates"></p>
+              <div class="candidate-map" id="decision-map" aria-hidden="true"></div>
+            </details>
+          </div>
+        </section>
+        <section class="panel reading" id="dados" aria-labelledby="privacy-title">
+          <p class="eyebrow">06 / Registro local</p>
+          <h2 id="privacy-title">Diário, desafios e privacidade</h2>
+          <p>Uma rodada livre sorteia um número. O desafio diário usa o dia UTC e a dificuldade para escolher o mesmo segredo em navegadores diferentes. Se você trocar de modo, pode retomar os sinais do desafio no mesmo dia UTC. Um desafio já concluído reaparece como resultado, não como nova tentativa.</p>
+          <p>O diário guarda as 150 rodadas concluídas mais recentes; o intervalo de datas também usa UTC. A sequência é calculada dentro do recorte filtrado. Use a reprodução para rever palpites e pistas na ordem em que ocorreram.</p>
+          <p>Histórico e rodada ficam no navegador. Ao baixar JSON, o arquivo inclui os segredos das rodadas terminadas para possibilitar a reprodução. Apagar o histórico retira os resultados diários guardados; o jogo ativo continua disponível.</p>
+        </section>
+        <section class="panel reading" id="teclado" aria-labelledby="keys-title">
+          <p class="eyebrow">07 / Acesso</p>
+          <h2 id="keys-title">Controles de teclado</h2>
+          <dl class="guide-list">
+            <div>
+              <dt><kbd>Tab</kbd> e <kbd>Shift</kbd> + <kbd>Tab</kbd></dt>
+              <dd>Passe pelos controles. O primeiro link da página pula a navegação.</dd>
+            </div>
+            <div>
+              <dt><kbd>↑</kbd> e <kbd>↓</kbd> no campo de palpite</dt>
+              <dd>Percorra os candidatos sem precisar digitar. As teclas não afetam a página fora desse campo.</dd>
+            </div>
+            <div>
+              <dt><kbd>Enter</kbd> no campo de palpite</dt>
+              <dd>Confirme o palpite e leia o sinal anunciado ou o resultado da rodada.</dd>
+            </div>
+            <div>
+              <dt><kbd>←</kbd>, <kbd>→</kbd> e <kbd>Esc</kbd> na reprodução</dt>
+              <dd>Vá à etapa anterior, à próxima ou feche a reprodução.</dd>
+            </div>
+          </dl>
+          <a class="button primary" href="./#jogar">Voltar à mesa de jogo</a>
+        </section>
+      </div>
+    </div>
+  </main>
+  <footer class="shell footer">
+    <p>Número Secreto / guia de busca.</p>
+    <a href="#principal">Voltar ao início</a>
+  </footer>
+  <dialog id="confirm" aria-labelledby="confirm-title">
+    <h2 id="confirm-title"></h2>
+    <p id="confirm-text"></p>
+    <form class="action-row" method="dialog">
+      <button class="button" value="cancel" autofocus>Cancelar</button>
+      <button class="button primary" value="confirm">Confirmar</button>
+    </form>
+  </dialog>
+</body>
+</html>

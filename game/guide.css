@@ -1,0 +1,261 @@
+.guide-header {
+  display: grid;
+  justify-items: start;
+  gap: .8rem;
+  padding-block: clamp(2rem, 9vw, 7rem) clamp(1.6rem, 5vw, 3.7rem);
+  container-type: inline-size;
+}
+
+.guide-header h1 {
+  font-size: clamp(2.4rem, 9cqi, 8rem);
+  font-weight: 830;
+  letter-spacing: -.078em;
+}
+
+.guide-header p:not(.eyebrow) {
+  max-inline-size: 47ch;
+  color: var(--muted);
+  font-size: clamp(1rem, 1.6cqi, 1.45rem);
+}
+
+.guide-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 3.2fr);
+  gap: .8rem;
+  align-items: start;
+}
+
+.guide-nav {
+  position: sticky;
+  inset-block-start: 1rem;
+}
+
+.guide-nav ol, .steps {
+  margin: 0;
+  padding-inline-start: 1.4em;
+}
+
+.guide-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2.5em;
+}
+
+.guide-content, .guide-tool {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: .7rem;
+  min-inline-size: 0;
+}
+
+.reading h2 {
+  font-size: clamp(1.65rem, 4vw, 3.6rem);
+  letter-spacing: -.054em;
+}
+
+.reading p:not(.eyebrow) {
+  max-inline-size: 69ch;
+}
+
+.table-frame {
+  overflow: auto;
+  max-inline-size: 100%;
+  border: 1px solid var(--line);
+  border-radius: .4rem;
+}
+
+table {
+  inline-size: 100%;
+  border-collapse: collapse;
+}
+
+caption {
+  padding: .5em;
+  color: var(--muted);
+  text-align: start;
+}
+
+th, td {
+  padding: .45em .65em;
+  text-align: start;
+}
+
+thead th {
+  color: var(--accent);
+  background: var(--background);
+}
+
+tbody tr + tr {
+  border-block-start: 1px solid var(--line);
+}
+
+.guide-list {
+  display: grid;
+  gap: .4em;
+}
+
+.guide-list div {
+  padding: .55em .7em;
+  border-inline-start: 2px solid var(--line);
+  background: var(--background);
+}
+
+.guide-list dt, kbd {
+  color: var(--accent);
+  font-weight: 720;
+}
+
+.guide-list dd {
+  margin-inline-start: 0;
+  color: var(--muted);
+}
+
+.guide kbd {
+  display: inline-block;
+  border: 1px solid var(--line);
+  border-radius: .25rem;
+  padding-inline: .32em;
+  font-family: var(--mono);
+}
+
+.reading blockquote {
+  margin: 0;
+  padding: .6em .75em;
+  border-inline-start: 2px solid var(--accent);
+  background: var(--raised);
+}
+
+.reading details p {
+  margin-block-start: .45em;
+}
+
+.evidence-form {
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: .55rem;
+}
+
+.evidence-form div {
+  display: grid;
+  gap: .28em;
+  min-inline-size: 0;
+  flex: 1 1 11em;
+}
+
+.evidence-list, .split-list {
+  display: grid;
+  gap: .4em;
+  margin: 0;
+  padding-inline-start: 1.25em;
+}
+
+.evidence-list li {
+  padding: .45em;
+  background: var(--background);
+  border-radius: .33rem;
+}
+
+.evidence-list button {
+  margin-block-start: .32em;
+}
+
+.candidate-output {
+  color: var(--accent);
+  font-family: var(--mono);
+}
+
+.decision {
+  padding: .75em;
+  border: 1px solid var(--line);
+  border-radius: .4rem;
+}
+
+.decision-inputs {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: .38em;
+  margin-block: .65em;
+}
+
+.decision-check {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45em;
+  align-items: center;
+}
+
+.decision-check input {
+  inline-size: 1.25em;
+  min-block-size: 1.25em;
+  accent-color: var(--accent);
+}
+
+.decision .candidate-map {
+  margin-block-start: .55em;
+}
+
+.decision .split-list {
+  margin-block: .6em;
+}
+
+.guide-callout {
+  padding: .7em;
+  border: 1px solid var(--accent);
+  border-radius: .45rem;
+  background: var(--raised);
+}
+
+.training-progress {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: .5rem;
+  padding-block-start: .8em;
+  border-block-start: 1px solid var(--line);
+}
+
+.training-progress table {
+  min-inline-size: 27em;
+}
+
+.training-progress p {
+  color: var(--muted);
+}
+
+.text-button {
+  min-block-size: 44px;
+  padding: .2em .35em;
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  text-align: start;
+  text-decoration: underline;
+  text-underline-offset: .16em;
+  cursor: pointer;
+}
+
+.text-button[aria-current="true"] {
+  background: var(--raised);
+  color: var(--accent-strong);
+}
+
+#drill-feedback:not(:empty), #worksheet-status:not(:empty) {
+  color: var(--accent-strong);
+  font-weight: 680;
+}
+
+@media (max-width: 810px) {
+  .guide-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .guide-nav {
+    position: static;
+  }
+}
+
+@media (max-width: 510px) {
+  thead th, tbody th, td {
+    padding-inline: .45em;
+  }
+}
