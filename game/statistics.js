@@ -39,7 +39,13 @@ export function summarize(records) {
 
 export function dailyProgress(records, timestamp, span) {
   const today = Date.parse(utcDay(timestamp) + 'T00:00:00Z');
-  const groups = Map.groupBy(records.filter(({ round }) => round.day), ({ round }) => round.day);
+  const groups = new Map();
+  for (const record of records) {
+    const { day } = record.round;
+    if (!day) continue;
+    if (!groups.has(day)) groups.set(day, []);
+    groups.get(day).push(record);
+  }
   return Array.from({ length: span }, (_, index) => {
     const day = utcDay(today - 86_400_000 * (span - index - 1));
     const rounds = groups.get(day) ?? [];

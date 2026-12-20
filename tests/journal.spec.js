@@ -32,6 +32,14 @@ test('importing a completed daily locks the matching active round immediately', 
   await expect(page.locator('#announcement')).toContainText('Acertou em 1 palpite!');
 });
 
+test('history and the lab initialize when Map.groupBy is unavailable', async ({ page }) => {
+  await page.addInitScript(() => { delete Map.groupBy; });
+  await ready(page);
+  await expect(page.locator('#calendar li')).toHaveCount(7);
+  await enter(page, 7);
+  await expect(rows(page)).toHaveCount(1);
+});
+
 test('filters do not change game state and the diary computes stats on the same subset', async ({ page }) => {
   await ready(page);
   await enter(page, 7);
