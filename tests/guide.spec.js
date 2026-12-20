@@ -120,6 +120,7 @@ test('the decision coach illustrates possible outcomes if a clue costs no guess'
   ]);
   await page.getByLabel('Desfecho para inspecionar').selectOption({ label: 'Número ímpar' });
   await expect(page.locator('#decision-map .viable')).toHaveText(['1', '3', '5', '7', '9']);
+  await expect(page.locator('#decision-candidates')).toContainText('Candidatos: 1, 3, 5, 7, 9.');
 });
 
 test('guide tabs retain checks completed in either tab', async ({ page, context }) => {

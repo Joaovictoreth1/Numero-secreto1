@@ -1,5 +1,5 @@
 import { backup, backupLimit, mergeRecords, queryRecords, readBackup } from './records.js';
-import { describeAction, describeCandidates, replay } from './replay.js';
+import { describeAction, describeCandidateRanges, replay } from './replay.js';
 import { levels, utcDay } from './rules.js';
 import { dailyProgress, summarize } from './statistics.js';
 import { measureRound } from './telemetry.js';
@@ -61,7 +61,7 @@ function replayPanel() {
     const final = cursor === steps.length - 1;
     byId('replay-position').textContent = 'Etapa ' + cursor + ' de ' + (steps.length - 1);
     byId('replay-signal').textContent = (action ? describeAction(action) : 'Antes do primeiro sinal.') + ' ' +
-      (final ? 'Segredo: ' + round.secret + '.' : describeCandidates(round.candidates));
+      (final ? 'Segredo: ' + round.secret + '.' : describeCandidateRanges(round.candidates));
     const metric = guesses.find(({ step }) => step === cursor);
     byId('replay-analysis').hidden = !metric;
     byId('replay-analysis').textContent = metric ? 'Antes do palpite: ' + metric.lower + ' abaixo e ' +

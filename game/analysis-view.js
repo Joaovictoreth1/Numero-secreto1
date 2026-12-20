@@ -1,5 +1,5 @@
 import { analyzeChoices, suggestedChoices } from './analysis.js';
-import { describeCandidates } from './replay.js';
+import { describeCandidateRanges } from './replay.js';
 import { byId, drawCandidates, node } from './ui.js';
 
 export function analysisView() {
@@ -25,7 +25,7 @@ export function analysisView() {
     const branch = action?.branches[Number(branchSelector.value)];
     const values = branch?.candidates ?? [];
     drawCandidates(byId('decision-map'), max, values);
-    byId('decision-candidates').textContent = branch ? describeCandidates(values) : 'Nenhum desfecho.';
+    byId('decision-candidates').textContent = branch ? describeCandidateRanges(values) : 'Nenhum desfecho.';
   }
 
   function showChoice() {

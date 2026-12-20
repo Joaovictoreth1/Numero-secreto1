@@ -26,3 +26,14 @@ export function describeCandidates(items) {
   if (items.length === 1) return '1 candidato: ' + items[0] + '.';
   return items.length + ' candidatos, de ' + items[0] + ' a ' + items.at(-1) + '.';
 }
+
+export function describeCandidateRanges(items) {
+  const summary = describeCandidates(items);
+  if (items.length < 2 || items.at(-1) - items[0] + 1 === items.length) return summary;
+  const ranges = [];
+  for (let start = 0, end = 0; start < items.length; start = end + 1, end = start) {
+    while (items[end + 1] === items[end] + 1) end++;
+    ranges.push(start === end ? String(items[start]) : items[start] + ' a ' + items[end]);
+  }
+  return summary + ' Candidatos: ' + ranges.join(', ') + '.';
+}

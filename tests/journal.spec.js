@@ -99,6 +99,7 @@ test('the replay stays in the dialog, exposes steps by keyboard and restores ope
   await expect(page.locator('#replay-signal')).toContainText('4: o segredo é maior.');
   await page.keyboard.press('ArrowRight');
   await expect(page.locator('#replay-signal')).toContainText('Dica: número ímpar.');
+  await expect(page.locator('#replay-signal')).toContainText('Candidatos: 5, 7, 9.');
   await page.keyboard.press('ArrowRight');
   await expect(page.locator('#replay-signal')).toContainText('Segredo: 7.');
   await page.keyboard.press('ArrowLeft');
