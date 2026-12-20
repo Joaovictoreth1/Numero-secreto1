@@ -59,11 +59,11 @@ export function localBackend(window) {
   }
 }
 
-export function load(backend) {
+export function load(backend, fallback) {
   try {
     return cleanState(JSON.parse(backend?.getItem(storageKey) ?? 'null'));
   } catch {
-    return cleanState(null);
+    return fallback ?? cleanState(null);
   }
 }
 

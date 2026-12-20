@@ -1,25 +1,51 @@
 import { mountJournal } from './game/journal.js';
 import { mountLab } from './game/lab.js';
 import { mountPlay } from './game/play.js';
-import { load, localBackend, persist } from './game/records.js';
+import { load, localBackend, persist, storageKey } from './game/records.js';
 import { byId } from './game/ui.js';
 
-const backend = localBackend(window);
+let backend = localBackend(window);
 const state = load(backend);
 
-const renderJournal = mountJournal(state, save);
+const renderJournal = mountJournal(state, save, transact);
 let displayedRecords = state.records;
 
-function save() {
-  byId('storage-status').textContent = persist(backend, state) ? '' :
-    'Armazenamento indisponível: o diário e a rodada valem só nesta aba.';
+function refreshJournal() {
   if (displayedRecords !== state.records) {
     displayedRecords = state.records;
     renderJournal();
   }
 }
 
-mountPlay(state, save);
+function save() {
+  if (!persist(backend, state)) backend = null;
+  byId('storage-status').textContent = backend ? '' :
+    'Armazenamento indisponível: o diário e a rodada valem só nesta aba.';
+  refreshJournal();
+}
+
+function refreshSharedResults() {
+  if (!backend) return;
+  const { records } = load(backend, state);
+  if (JSON.stringify(records) !== JSON.stringify(state.records)) state.records = records;
+  syncDaily();
+  refreshJournal();
+}
+
+function transact(action) {
+  const run = () => {
+    refreshSharedResults();
+    action();
+  };
+  if (backend && navigator.locks) navigator.locks.request(storageKey, run);
+  else run();
+}
+
+const { syncDaily, start } = mountPlay(state, save, transact);
+window.addEventListener('storage', (event) => {
+  if (event.storageArea === backend && (event.key === storageKey || event.key === null)) refreshSharedResults();
+});
+transact(start);
 renderJournal();
 
 const lab = byId('lab');

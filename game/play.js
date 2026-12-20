@@ -23,7 +23,7 @@ function endMessage(round) {
   return '';
 }
 
-export function mountPlay(state, save) {
+export function mountPlay(state, save, transact) {
   const settings = byId('settings');
   const guessForm = byId('guess-form');
   const input = byId('guess');
@@ -31,6 +31,14 @@ export function mountPlay(state, save) {
   const restart = byId('restart');
   const hints = [...document.querySelectorAll('[data-hint]')];
   const setMessage = (message) => { feedback.textContent = message; };
+
+  function updatePlay(action) {
+    input.readOnly = true;
+    transact(() => {
+      input.readOnly = false;
+      action();
+    });
+  }
 
   function render() {
     const round = state.active;
@@ -93,7 +101,7 @@ export function mountPlay(state, save) {
       const message = round.day ? 'O desafio fica salvo para continuar no mesmo dia UTC.'
         : 'Os sinais da rodada livre em andamento não entram no histórico.';
       confirmAction('Trocar de rodada?', message, () => {
-        select(level, mode, true);
+        updatePlay(() => select(level, mode, true));
       });
       return;
     }
@@ -130,20 +138,42 @@ export function mountPlay(state, save) {
     else if (!fromHint) input.focus();
   }
 
+  function syncDaily() {
+    const round = state.active;
+    if (!round?.day || round.outcome !== 'playing') return;
+    const existing = state.records.find(({ round: saved }) => saved.day === round.day && saved.level === round.level);
+    if (!existing) return;
+    const restoreFocus = guessForm.contains(document.activeElement);
+    state.active = existing.round;
+    delete state.dailyDrafts[round.level];
+    input.value = '';
+    input.removeAttribute('aria-invalid');
+    setMessage('Desafio de hoje já registrado. ' + endMessage(state.active));
+    render();
+    if (restoreFocus) restart.focus();
+  }
+
   settings.elements.level.value = state.level;
   settings.elements.mode.value = state.mode;
   settings.addEventListener('submit', (event) => {
     event.preventDefault();
-    request(settings.elements.level.value, settings.elements.mode.value);
+    const { level, mode } = settings.elements;
+    const selection = [level.value, mode.value];
+    updatePlay(() => request(...selection));
   });
-  restart.addEventListener('click', () => request(state.active.level, 'free'));
+  restart.addEventListener('click', () => updatePlay(() => request(state.active.level, 'free')));
   guessForm.addEventListener('submit', (event) => {
     event.preventDefault();
-    const guess = parseGuess(input.value, levels[state.active.level].max);
-    commit(applyGuess(state.active, guess));
+    if (input.readOnly) return;
+    const value = input.value;
+    updatePlay(() => {
+      if (state.active.outcome !== 'playing') return;
+      commit(applyGuess(state.active, parseGuess(value, levels[state.active.level].max)));
+    });
   });
   input.addEventListener('input', () => input.removeAttribute('aria-invalid'));
   input.addEventListener('keydown', (event) => {
+    if (input.readOnly) return;
     if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
     if (event.key !== 'ArrowUp' && event.key !== 'ArrowDown') return;
     event.preventDefault();
@@ -154,12 +184,17 @@ export function mountPlay(state, save) {
     input.removeAttribute('aria-invalid');
   });
   for (const button of hints) {
-    button.addEventListener('click', () => commit(applyHint(state.active, button.dataset.hint), true));
+    button.addEventListener('click', () => transact(() => {
+      if (state.active.outcome === 'playing') commit(applyHint(state.active, button.dataset.hint), true);
+    }));
   }
-  if (!state.active) select(state.level, state.mode, false);
-  else {
-    render();
-    if (state.active.actions.length) setMessage(endMessage(state.active) || 'Rodada retomada. ' + describeCandidates(state.active.candidates));
+  function start() {
+    if (!state.active) select(state.level, state.mode, false);
+    else {
+      render();
+      if (state.active.actions.length) setMessage(endMessage(state.active) || 'Rodada retomada. ' + describeCandidates(state.active.candidates));
+    }
+    byId('interactive').hidden = false;
   }
-  byId('interactive').hidden = false;
+  return { syncDaily, start };
 }

@@ -151,6 +151,32 @@ test('active round and logs are available after a normal reload', async ({ page 
   await expect(page.locator('#record-list li')).toHaveCount(1);
 });
 
+test('two tabs lock the same daily challenge on the first recorded result', async ({ page, context }) => {
+  const other = await context.newPage();
+  const stale = await context.newPage();
+  await stale.addInitScript(() => window.addEventListener('storage', (event) => event.stopImmediatePropagation()));
+  await ready(page);
+  await ready(other);
+  await ready(stale);
+  await choose(page, 'classic', 'daily');
+  await choose(other, 'classic', 'daily');
+  await choose(stale, 'classic', 'daily');
+  await expect(field(other)).toBeEnabled();
+  await enter(page, dailySecret(today, 'classic'));
+  await expect(note(page)).toHaveText('Acertou em 1 palpite!');
+  await expect(field(other)).toBeDisabled();
+  await expect(note(other)).toContainText('Acertou em 1 palpite!');
+  await expect(other.locator('#record-list li')).toHaveCount(1);
+  await expect(other.locator('#record-list li')).toContainText('1 palpite(s)');
+  await expect(field(stale)).toBeEnabled();
+  await enter(stale, dailySecret(today, 'classic') === 1 ? 2 : 1);
+  await expect(field(stale)).toBeDisabled();
+  await expect(note(stale)).toContainText('Acertou em 1 palpite!');
+  await other.reload();
+  await expect(field(other)).toBeDisabled();
+  await expect(other.locator('#record-list li')).toContainText('1 palpite(s)');
+});
+
 test('blocked storage gives a clear notice while the active tab still plays and tracks results', async ({ page }) => {
   await ready(page, { storage: false });
   await expect(page.locator('#storage-status')).toContainText('só nesta aba');

@@ -97,18 +97,18 @@ function replayPanel() {
   };
 }
 
-function mountTransfer(state, save) {
+function mountTransfer(state, save, transact) {
   const feedback = byId('transfer-status');
   byId('export').addEventListener('click', () => {
     downloadText(byId('export'), backup(state.records), 'application/json', 'numero-secreto-' + utcDay() + '.json');
     feedback.textContent = 'Histórico preparado para download.';
   });
   byId('erase').addEventListener('click', () => {
-    confirmAction('Apagar o histórico?', 'Faça um backup antes se quiser recuperar as rodadas. O jogo ativo não será apagado.', () => {
+    confirmAction('Apagar o histórico?', 'Faça um backup antes se quiser recuperar as rodadas. O jogo ativo não será apagado.', () => transact(() => {
       state.records = [];
       save();
       feedback.textContent = 'Histórico apagado.';
-    });
+    }));
   });
   const form = byId('import-form');
   const input = byId('import-file');
@@ -125,14 +125,16 @@ function mountTransfer(state, save) {
       feedback.textContent = 'Arquivo inválido, incompatível ou grande demais. Nada foi alterado.';
       return;
     }
-    state.records = mergeRecords(state.records, records);
-    save();
-    form.reset();
-    feedback.textContent = 'Arquivo combinado ao histórico. ' + state.records.length + ' rodadas guardadas.';
+    transact(() => {
+      state.records = mergeRecords(state.records, records);
+      save();
+      form.reset();
+      feedback.textContent = 'Arquivo combinado ao histórico. ' + state.records.length + ' rodadas guardadas.';
+    });
   });
 }
 
-export function mountJournal(state, save) {
+export function mountJournal(state, save, transact) {
   const openReplay = replayPanel();
   const form = byId('filters');
   const previous = byId('prev-records');
@@ -199,7 +201,7 @@ export function mountJournal(state, save) {
     renderPage();
   });
   byId('export-csv').addEventListener('click', () => captureCsv(filtered));
-  mountTransfer(state, save);
+  mountTransfer(state, save, transact);
   byId('journal').hidden = false;
   return refresh;
 }
