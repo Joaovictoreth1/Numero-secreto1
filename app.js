@@ -18,6 +18,7 @@ function refreshJournal() {
 }
 
 function save() {
+  syncDaily();
   if (!persist(backend, state)) backend = null;
   byId('storage-status').textContent = backend ? '' :
     'Armazenamento indisponível: o diário e a rodada valem só nesta aba.';

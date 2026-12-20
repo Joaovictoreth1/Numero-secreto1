@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
-import { backup, storageKey } from '../game/records.js';
-import { dailySecret } from '../game/rules.js';
+import { backup, makeRecord, storageKey } from '../game/records.js';
+import { applyGuess, dailySecret, newRound } from '../game/rules.js';
 import { choose, enter, instant, ready, sampleRecords, today } from './fixtures.js';
 
 const rows = (page) => page.locator('#record-list li');
@@ -19,6 +19,18 @@ async function upload(page, contents, name = 'historico.json') {
   });
   await importButton(page).click();
 }
+
+test('importing a completed daily locks the matching active round immediately', async ({ page }) => {
+  await ready(page);
+  await choose(page, 'classic', 'daily');
+  const secret = dailySecret(today, 'classic');
+  const { round } = applyGuess(newRound('classic', secret, today), secret);
+  await openTransfer(page);
+  await upload(page, backup([makeRecord('daily-import', instant.getTime(), round)]));
+  await expect(rows(page)).toHaveCount(1);
+  await expect(page.locator('#guess')).toBeDisabled();
+  await expect(page.locator('#announcement')).toContainText('Acertou em 1 palpite!');
+});
 
 test('filters do not change game state and the diary computes stats on the same subset', async ({ page }) => {
   await ready(page);
