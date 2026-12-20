@@ -24,17 +24,18 @@ function save() {
   refreshJournal();
 }
 
-function refreshSharedResults() {
+function refreshSharedResults(readDrafts = false) {
   if (!backend) return;
-  const { records } = load(backend, state);
+  const { records, dailyDrafts } = load(backend, state);
   if (JSON.stringify(records) !== JSON.stringify(state.records)) state.records = records;
+  if (readDrafts) state.dailyDrafts = dailyDrafts;
   syncDaily();
   refreshJournal();
 }
 
 function transact(action) {
   const run = () => {
-    refreshSharedResults();
+    refreshSharedResults(true);
     action();
   };
   if (backend && navigator.locks) navigator.locks.request(storageKey, run);

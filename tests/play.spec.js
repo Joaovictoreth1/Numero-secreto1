@@ -177,6 +177,21 @@ test('two tabs lock the same daily challenge on the first recorded result', asyn
   await expect(other.locator('#record-list li')).toContainText('1 palpite(s)');
 });
 
+test('saving a free round in another tab does not erase the daily draft', async ({ page, context }) => {
+  const other = await context.newPage();
+  await ready(page);
+  await ready(other);
+  await choose(page, 'classic', 'daily');
+  await page.getByRole('button', { name: 'Paridade', exact: true }).click();
+  await expect(turns(page)).toHaveCount(1);
+  await choose(other, 'orbit');
+  await expect(other.locator('#round-label')).toHaveText('Órbita / Livre');
+  await page.reload();
+  await choose(page, 'classic', 'daily');
+  await expect(turns(page)).toHaveCount(1);
+  await expect(turns(page).first()).toContainText('Dica:');
+});
+
 test('blocked storage gives a clear notice while the active tab still plays and tracks results', async ({ page }) => {
   await ready(page, { storage: false });
   await expect(page.locator('#storage-status')).toContainText('só nesta aba');
